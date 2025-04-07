@@ -20,7 +20,14 @@
 ### **Opción 1:** Desde GNOME Extensions  
 [Descarga la versión actualizada aquí](https://extensions.gnome.org/extension/XXXX/panel-note-reloaded/).  
 
+## Créditos  
+- Proyecto original: [GittyMac/PanelNote](https://github.com/GittyMac/PanelNote)  
+- Mantenedor actual: [@Hes01](https://github.com/Hes01)  
+
+
 ### **Opción 2:** Manual (terminal)  
 ```bash
 git clone https://github.com/Hes01/PanelNote-Reloaded.git
 cd PanelNote
+
+
