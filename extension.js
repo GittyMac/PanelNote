@@ -33,6 +33,7 @@ class Indicator extends PanelMenu.Button {
     _init(settings) {
         super._init(0.0, _('Panel Note'));
         
+        // Configuración del contenedor principal
         this.set_style('padding: 0px 8px;');
 
         /* ------------------------------- Panel Note ------------------------------- */
@@ -40,7 +41,7 @@ class Indicator extends PanelMenu.Button {
             text: settings.get_string('note'),
             y_align: Clutter.ActorAlign.CENTER,
             x_align: Clutter.ActorAlign.CENTER,
-            style_class: 'panel-note-label'  
+            style_class: 'panel-note-label'  // Clase CSS para controlar tamaño
         });
         this.add_child(noteInPanel);
 
@@ -49,7 +50,7 @@ class Indicator extends PanelMenu.Button {
             text: settings.get_string('note'),
             can_focus: true,
             track_hover: true,
-            style_class: 'panel-note-entry'  
+            style_class: 'panel-note-entry'  // Clase CSS adicional
         });
 
         this.entry.set_primary_icon(new St.Icon({
@@ -57,7 +58,7 @@ class Indicator extends PanelMenu.Button {
             style_class: 'popup-menu-icon',
         }));
 
-        
+        // Conexión segura de señal
         this._textChangedId = this.entry.clutter_text.connect('text-changed', () => {
             let text = this.entry.get_text();
             settings.set_string('note', text || "No Note");
@@ -70,6 +71,7 @@ class Indicator extends PanelMenu.Button {
         this.menu.actor.add_style_class_name('note-entry');
     }
 
+    // Limpieza segura
     _onDestroy() {
         if (this._textChangedId) {
             this.entry.clutter_text.disconnect(this._textChangedId);
@@ -83,11 +85,13 @@ export default class PanelNoteExtension extends Extension {
         this._settings = this.getSettings();
         this._indicator = new Indicator(this._settings);
         
+        // Añadir al panel con posición explícita (GNOME 48+)
         Main.panel.addToStatusArea(this.uuid, this._indicator, 1, 'right');
     }
 
     disable() {
         if (this._indicator) {
+            // Llama a la limpieza interna
             if (this._indicator._onDestroy) {
                 this._indicator._onDestroy();
             }

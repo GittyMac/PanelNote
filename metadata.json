@@ -1,10 +1,11 @@
 {
-  "name": "Panel Note Reloaded",
-  "description": "Fork activo con soporte para GNOME 48+",
-  "uuid": "panelnote-reloaded@hes01.github.io",
-  "original-author": "GittyMac",  
-  "contributors": ["Hes01"],      
-  "url": "https://github.com/Hes01/PanelNote-Reloaded",
+  "name": "Panel Note",
+  "description": "Add a small note to your GNOME panel",
+  "uuid": "panelnote@gittymac.github.io",
+  "settings-schema": "org.gnome.shell.extensions.panelnote",
+  "url": "https://github.com/GittyMac/PanelNote",
   "version": 2,
-  "shell-version": ["48"]
+  "shell-version": [
+    "45", "46", "47", "48"
+  ]
 }
